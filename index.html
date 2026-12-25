@@ -27,7 +27,7 @@
     <figcaption><span class="keys"><span><i class="ramp"></i><span id="top"></span></span><span><i class="line"></i>纤维</span><span><i class="ring"></i>工艺违规的位置</span></span><button id="play">按打印顺序播放</button></figcaption>
   </figure>
   <p id="reading" aria-live="polite"></p>
-  <div class="scroll"><table id="table"></table></div>
+  <table id="table"></table>
   <p class="note">刚度由平面有限元算出。综合分里力学占 50%，连续性和美观各占 25%，有工艺违规再扣分。权重由我们自己定，换一套权重，名次可能变化。CAIO 是已发表的“反复重算应力再铺丝”思路，按论文描述重写，不是原作者的程序。</p>
 </section>
 
@@ -62,7 +62,7 @@
   <p>所以优势主要来自丝更连续、断头更少，单看刚度只有小幅提高。</p>
   <div class="split">
     <div><h3>各种做法的平均综合分</h3><div class="seg" id="papers" role="group" aria-label="第几次考试"></div><div id="bars"></div></div>
-    <div><h3>第三次考试的 18 个构件</h3><p class="keys"><span><i class="dot me"></i>智能体</span><span><i class="dot"></i>CAIO</span></p><div id="pairs"></div></div>
+    <div><h3>第三次考试的 18 个构件</h3><p class="keys"><span><i class="dot me"></i>智能体</span><span><i class="dot"></i>CAIO</span><span>点一行，下面看它的铺法</span></p><div id="pairs"></div></div>
   </div>
   <h3 id="shotname"></h3>
   <div class="shots" id="shots"></div>
@@ -84,7 +84,12 @@
   </div>
   <h3>没有这种打印机时的备选办法</h3>
   <p>用普通打印机打出带浅槽的塑料板，把碳纤维丝束和环氧树脂嵌进槽里，只比较刚度。悬臂支架的打印文件、测量步骤和预测值都已准备好。</p>
-  <figure class="sheet"><img src="samples.png" width="1600" alt="带槽试样的三种铺法：智能体预测 1497 N/mm，CAIO 预测 1354 N/mm，直线铺放预测 895 N/mm"><figcaption>打印前写下的刚度预测。智能体和 CAIO 的丝一样长，直线铺放用的丝更多。这种试样的板厚、丝宽和间距与上面的构件不同，数值不能互相比较。</figcaption></figure>
+  <div class="samples">
+    <figure><img src="sample-agent.png" alt="智能体设计的走向" loading="lazy"><figcaption><b>智能体，预测 1497 N/mm</b><br>1 根丝，单面丝长 2.06 m</figcaption></figure>
+    <figure><img src="sample-caio.png" alt="CAIO 的走向" loading="lazy"><figcaption><b>CAIO，预测 1354 N/mm</b><br>2 根丝，单面丝长 2.06 m</figcaption></figure>
+    <figure><img src="sample-straight.png" alt="直线铺放的走向" loading="lazy"><figcaption><b>直线铺放，预测 895 N/mm</b><br>25 根丝，单面丝长 2.88 m</figcaption></figure>
+  </div>
+  <p class="note">这是打印前写下的刚度预测。这种试样的板厚、丝宽和间距与上面的构件不同，数值不能互相比较。</p>
   <h3>已知的局限</h3>
   <ul>
     <li>只处理平面构件，没有考虑层间、起丝和剪丝处的缺陷。</li>

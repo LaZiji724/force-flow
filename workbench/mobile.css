@@ -1,0 +1,29 @@
+/* 工作台的手机竖屏样式。原样式由更新脚本生成，这里只写手机上的不同。 */
+#names{display:none}
+@media(max-width:600px){
+  .band{padding:22px 16px}
+  h1{font-size:25px}
+  #views,#cases{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#views{width:100%}
+  nav button{padding:0 4px;font-size:16px}
+  #finding{font-size:16px}
+  .bar{gap:10px;margin-bottom:10px}.bar .seg{width:100%}
+  .seg button{flex:1 0 auto;min-height:42px;padding:0 9px}
+  .hint,.keys,figcaption,#legend{font-size:14px;line-height:1.6}
+  #facts{grid-template-columns:repeat(3,1fr);gap:14px 10px}#facts dd{font-size:20px}#facts dt{line-height:1.4;text-wrap:balance}
+  #log{max-height:70vh;overscroll-behavior:auto}
+  .step{grid-template-columns:24px 1fr auto;padding:11px 0}.why{padding:0 8px 12px}.opt{padding:9px 6px;font-size:15px}.opt .tri,.opt .d{font-size:14px}
+  svg text{font-size:14px}
+  #compare .scroll{overflow:visible}
+  #table{display:block;min-width:0}#table thead,#table tbody{display:block}
+  #table tr{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0 4px;border-top:1px solid var(--rule);padding:8px 0}
+  #table thead{position:sticky;top:0;z-index:1;background:var(--soft)}#table thead tr{border:0;align-items:start}
+  #table th,#table td,#table th:first-child{width:auto;padding:0 4px;border:0;font-size:15px;line-height:1.4}
+  #table thead th:first-child{display:none}#table thead th{font-size:14px;padding-bottom:4px}
+  #table canvas{height:64px;margin-bottom:4px}
+  #table tbody th{grid-column:1/-1;font-size:14px;padding-bottom:2px}
+  #table .me{background:none;font-weight:650}
+  #names{display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none;font-size:15px}#names b{display:inline-block;width:1.6em}
+  .stack tr{grid-template-columns:1fr auto;gap:0 12px}.stack td:nth-child(2){text-align:right;font-weight:600}.stack td:nth-child(3){grid-column:1/-1;padding-top:4px!important}.stack td:nth-child(4){grid-column:1/-1;color:var(--dim);font-size:14px}#params td:nth-child(-n+3){padding-right:0}
+  .plain{font-size:15px}.plain th,.plain td{padding-right:8px}
+  .sim{padding:10px 12px;font-size:15px}
+}

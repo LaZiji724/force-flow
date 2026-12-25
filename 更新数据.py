@@ -82,10 +82,19 @@ app = app.replace(").then(live).catch(", ").catch(").replace("'；live(); }", "'
 app = app.replace(", evolve: '自我升级'", "").replace("所有数值都来自仿真。", "所有数值都来自仿真，还没有实物试验。")
 app = re.sub(r"\n  if \(S\.live\) \{[^\n]*", "", app)
 app = re.sub(r"function story\(\) \{.*?\n\}\n", "function story() { $('#story').hidden = true; }\n", app, flags=re.S)
+# 手机竖屏：图更满，散点图上放不下的名字改成编号，写在图下面
+for a, b in ((" / u, (H - 76) / v)", None), ("(W - 60) * r + 100", "(W - EDGE()) * r + 100"), ("W < 500 ? 230 : 330", "W < 500 ? 170 : 330"),
+             ("Math.min((W - 60) / u", "Math.min((W - EDGE()) / u"), ("let W = 0, H = 0, K = 1, dpr = 1;", "let W = 0, H = 0, K = 1, dpr = 1;\nconst EDGE = () => W < 500 ? 14 : 60;"),
+             ("same.map(q => {\n", "same.map((q, no) => {\n"), ("right = x > w - 170;", "small = w < 500, right = !small && x > w - 170;"),
+             ("Math.abs(u[0] - x) < 190", "Math.abs(u[0] - x) < (small ? 26 : 190)"), ("}, q.n + (q.t.ok ? '' : '（不合格）'))", "}, small ? no + 1 : q.n + (q.t.ok ? '' : '（不合格）'))"),
+             ("    })));\n}\nfunction params()", "    })), h('ol', { id: 'names' }, same.map((q, no) => h('li', {}, h('b', {}, no + 1), q.n + (q.t.ok ? '' : '（不合格）')))));\n}\nfunction params()")):
+    assert app.count(a) == 1, f"工作台源码变了，手机适配要跟着改：{a}"
+    app = app if b is None else app.replace(a, b)
 views = cut((src / "views.js").read_text("utf-8"), "// ---------------------------------------------------------------- 自我升级", "let W0 = innerWidth")
 html = (src / "index.html").read_text("utf-8")
 html = cut(html, '<section id="live"', '<main class="band"').replace('<section class="band" id="evolve" data-view="evolve" hidden></section>\n', "")
 html = re.sub(r'<meta name="claude:search"[^>]*>\n', '<meta name="robots" content="noindex">\n', html)
+html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="mobile.css">')
 html = html.replace("<h1>力流工作台</h1>", '<h1><a href="../" style="color:inherit;text-decoration:none">← 力流工作台</a></h1>')
 css = (src / "style.css").read_text("utf-8")
 pair = re.compile(r"light-dark\((#\w+),\s*(#\w+)\)")   # 旧一点的手机浏览器不认识 light-dark()

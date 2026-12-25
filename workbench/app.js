@@ -103,12 +103,13 @@ function current() {
 // ---------------------------------------------------------------- 画布
 const stage = $('#stage'), base = $('#base'), fx = $('#fx'), view = { z: 1, x: 0, y: 0 };
 let W = 0, H = 0, K = 1, dpr = 1;
+const EDGE = () => W < 500 ? 14 : 60;
 function fit() {
   dpr = Math.min(devicePixelRatio || 1, 2.5);
   W = stage.clientWidth;
-  if (S.D) { const b = S.D.bounds, a = b[2] - b[0], c = b[3] - b[1], r = S.D.rot ? a / c : c / a; H = Math.round(Math.min(560, Math.max(W < 500 ? 230 : 330, (W - 60) * r + 100))); stage.style.height = H + 'px'; }
+  if (S.D) { const b = S.D.bounds, a = b[2] - b[0], c = b[3] - b[1], r = S.D.rot ? a / c : c / a; H = Math.round(Math.min(560, Math.max(W < 500 ? 170 : 330, (W - EDGE()) * r + 100))); stage.style.height = H + 'px'; }
   for (const c of [base, fx]) { c.width = W * dpr; c.height = H * dpr; }
-  if (S.D) { const b = S.D.bounds, a = b[2] - b[0], c = b[3] - b[1], [u, v] = S.D.rot ? [c, a] : [a, c]; K = Math.min((W - 60) / u, (H - 76) / v); }
+  if (S.D) { const b = S.D.bounds, a = b[2] - b[0], c = b[3] - b[1], [u, v] = S.D.rot ? [c, a] : [a, c]; K = Math.min((W - EDGE()) / u, (H - 76) / v); }
 }
 const scale = () => K * view.z;
 function world(ctx, k = scale(), cx = view.x, cy = view.y, w = W, hh = H, r = dpr) {
@@ -461,12 +462,12 @@ function scatter() {
     g('text', { class: 'ink', x: w - 14, y: hh - 6, 'text-anchor': 'end' }, '力学得分 →'), g('text', { class: 'ink', x: l + 6, y: 26 }, '↑ 美观得分'),
     g('text', { x: l, y: hh - 6 }, '实心合格，空心有违规'),
     ok.filter(([t]) => t.mech > x0 && t.form > y0).map(([t, i]) => g('circle', { cx: X(t.mech), cy: Y(t.form), r: 5, fill: t.ok ? 'var(--s1)' : 'transparent', 'fill-opacity': .75, stroke: t.ok ? 'var(--bg)' : 'var(--ghost)', 'stroke-width': 1.3, onclick: go('agent', i), ...info(`第 ${i + 1} 次试铺`, t) })),
-    same.map(q => {
-      const a = q.k.startsWith('agent'), x = X(q.t.mech), y = Y(q.t.form), right = x > w - 170; let ty = y + 5; while (used.some(u => Math.abs(u[1] - ty) < 17 && Math.abs(u[0] - x) < 190)) ty += 17; used.push([x, ty]);
+    same.map((q, no) => {
+      const a = q.k.startsWith('agent'), x = X(q.t.mech), y = Y(q.t.form), small = w < 500, right = !small && x > w - 170; let ty = y + 5; while (used.some(u => Math.abs(u[1] - ty) < 17 && Math.abs(u[0] - x) < (small ? 26 : 190))) ty += 17; used.push([x, ty]);
       return g('g', { onclick: () => { if (a) S.pref = q.k.slice(6); go(a ? 'agent' : q.k, -1)(); }, ...info(q.n, q.t) },
         a ? g('circle', { cx: x, cy: y, r: 8, fill: 'var(--s1)', stroke: 'var(--ink)', 'stroke-width': 2.5 }) : g('rect', { x: x - 7, y: y - 7, width: 14, height: 14, rx: 2, fill: 'var(--s2)', stroke: 'var(--bg)', 'stroke-width': 2 }),
-        g('text', { class: 'ink', x: x + (right ? -14 : 14), y: ty, 'text-anchor': right ? 'end' : 'start', 'paint-order': 'stroke', stroke: 'var(--bg)', 'stroke-width': 4, 'font-weight': 600 }, q.n + (q.t.ok ? '' : '（不合格）')));
-    })));
+        g('text', { class: 'ink', x: x + (right ? -14 : 14), y: ty, 'text-anchor': right ? 'end' : 'start', 'paint-order': 'stroke', stroke: 'var(--bg)', 'stroke-width': 4, 'font-weight': 600 }, small ? no + 1 : q.n + (q.t.ok ? '' : '（不合格）')));
+    })), h('ol', { id: 'names' }, same.map((q, no) => h('li', {}, h('b', {}, no + 1), q.n + (q.t.ok ? '' : '（不合格）')))));
 }
 function params() {
   const D = S.D, c = D.config; $('#assume').hidden = !c; if (!c) return;
