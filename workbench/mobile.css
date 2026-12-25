@@ -5,6 +5,7 @@
   h1{font-size:25px}
   #views,#cases{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#views{width:100%}
   nav button{padding:0 4px;font-size:16px}
+  .top{gap:10px}.top h1{flex:1}.top #views{order:1}.g-again{padding:0 12px}
   #finding{font-size:16px}
   .bar{gap:10px;margin-bottom:10px}.bar .seg{width:100%}
   .seg button{flex:1 0 auto;min-height:42px;padding:0 9px}

@@ -42,6 +42,7 @@ th:first-child{text-align:left}
 tbody th button{border:0;background:none;padding:0;min-height:32px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
 tr.on th,tr.on td{font-weight:650}
 .yes{color:var(--good)}.no{color:var(--bad)}
+.how{padding:10px 14px;border-radius:6px;background:var(--soft);font-size:16px}.soft .how{background:var(--bg)}
 .note{font-size:15px;color:var(--dim);margin-top:14px}
 .choice{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:22px 0 18px}
 .choice b{display:block;line-height:1.5}.choice figcaption{display:block;line-height:1.6}.choice figcaption b{color:var(--ink);font-size:16px}
@@ -83,7 +84,8 @@ footer{border-top:1px solid var(--rule);padding-block:24px;font-size:15px;color:
   .band{padding:32px 18px}
   h1{font-size:29px}h2{font-size:22px}h3{font-size:17px;margin-top:24px}
   .lead{font-size:17px;margin-top:14px}
-  .go{gap:4px 22px;margin-top:16px}.btn{flex:1 1 100%;justify-content:center}
+  .go{gap:4px 22px;margin-top:16px}.go .btn{flex:1 1 100%;justify-content:center}
+  .how{font-size:15px;padding:9px 12px}
   .bar{gap:10px;margin:16px 0 12px}.bar .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
   .seg button{padding:0 4px;font-size:15px}
   figcaption,.keys,.note,footer{font-size:14px}

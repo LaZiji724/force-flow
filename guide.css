@@ -1,0 +1,30 @@
+/* 引导小窗：展示页和完整工作台共用 */
+.g-on{padding-bottom:var(--g-pad,0)}
+#g-spot{position:absolute;z-index:40;pointer-events:none;border-radius:8px;box-shadow:0 0 0 3px #fff,0 0 0 6px #1240e0,0 0 0 30000px rgba(8,12,20,.55)}
+#g-spot.none{position:fixed;inset:0;border-radius:0;box-shadow:none;background:rgba(8,12,20,.55)}
+#g-card,#g-sure>div{background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:16px;line-height:1.65}
+#g-card{position:absolute;z-index:41;width:420px;max-width:calc(100vw - 24px);padding:16px 18px 12px;outline:0;border:1px solid var(--rule)}
+#g-card.fixed{position:fixed}
+#g-card h2{margin:0;font-size:19px;line-height:1.4}
+#g-card .g-top{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px;margin:-6px -8px 0 0}
+#g-card p,#g-sure p{margin:6px 0 0;max-width:none}
+#g-card .g-long{font-size:14px;color:var(--dim)}
+#g-card .g-how{padding-left:10px;border-left:3px solid var(--link)}
+.g-x{width:44px;height:36px;border:0;background:none;color:var(--dim);font-size:22px;line-height:1}
+.g-row{display:flex;gap:8px;margin-top:14px}
+.g-row button,.g-off button{min-height:44px;border-radius:8px;font-size:16px;cursor:pointer}
+.g-row button{flex:1;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.g-row .g-next{flex:2;border-color:#1240e0;background:#1240e0;color:#fff;font-weight:600}
+.g-off{display:flex;gap:8px;margin:8px 0 4px}
+.g-off button{flex:1;padding:0;border:0;background:var(--soft);color:var(--ink);font-size:15px}
+#g-sure{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(8,12,20,.6)}
+#g-sure>div{width:360px;max-width:100%;padding:22px 20px 18px}
+#g-sure h2{margin:0;font-size:20px;line-height:1.4}
+.g-row .g-red{border-color:#c62828;background:#c62828;color:#fff;font-weight:600}
+.g-again{cursor:pointer;min-height:44px;padding:0 14px;border:1px solid #ffffff99;border-radius:6px;background:transparent;color:#fff;font-size:16px}
+.g-again:hover{background:#ffffff26}
+@media(max-width:600px){
+  #g-card{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:58vh;overflow:auto;padding:12px 16px 8px}
+  #g-card h2{font-size:18px}
+  .g-row{margin-top:10px}
+}

@@ -95,6 +95,11 @@ html = (src / "index.html").read_text("utf-8")
 html = cut(html, '<section id="live"', '<main class="band"').replace('<section class="band" id="evolve" data-view="evolve" hidden></section>\n', "")
 html = re.sub(r'<meta name="claude:search"[^>]*>\n', '<meta name="robots" content="noindex">\n', html)
 html = html.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="mobile.css">')
+for a, b in (('<link rel="stylesheet" href="mobile.css">', '<link rel="stylesheet" href="mobile.css">\n<link rel="stylesheet" href="../guide.css">'),      # 新手引导
+             ('<nav id="views" aria-label="看哪一部分"></nav>', '<nav id="views" aria-label="看哪一部分"></nav>\n    <button class="g-again" type="button">使用说明</button>'),
+             ('<script src="views.js"></script>', '<script src="views.js"></script>\n<script src="../guide.js"></script>\n<script src="guide-steps.js"></script>')):
+    assert html.count(a) == 1, f"工作台页面变了，引导要跟着改：{a}"
+    html = html.replace(a, b)
 html = html.replace("<h1>力流工作台</h1>", '<h1><a href="../" style="color:inherit;text-decoration:none">← 力流工作台</a></h1>')
 css = (src / "style.css").read_text("utf-8")
 pair = re.compile(r"light-dark\((#\w+),\s*(#\w+)\)")   # 旧一点的手机浏览器不认识 light-dark()
